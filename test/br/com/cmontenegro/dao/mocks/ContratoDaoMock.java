@@ -12,4 +12,8 @@ public class ContratoDaoMock implements IContratoDao {
     @Override
     public void excluir() {
     }
+
+    @Override
+    public void atualizar() {
+    }
 }

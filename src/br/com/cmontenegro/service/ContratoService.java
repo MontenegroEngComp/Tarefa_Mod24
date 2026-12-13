@@ -21,4 +21,10 @@ public class ContratoService implements IContratoService {
         contratoDao.excluir();
         return "Sucesso";
     }
+
+    @Override
+    public String atualizar() {
+        contratoDao.atualizar();
+        return "Sucesso";
+    }
 }
