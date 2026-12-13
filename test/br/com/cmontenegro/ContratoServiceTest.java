@@ -1,0 +1,27 @@
+package br.com.cmontenegro;
+
+import br.com.cmontenegro.dao.ContratoDao;
+import br.com.cmontenegro.dao.IContratoDao;
+import br.com.cmontenegro.dao.mocks.ContratoDaoMock;
+import br.com.cmontenegro.service.ContratoService;
+import br.com.cmontenegro.service.IContratoService;
+import org.junit.Assert;
+import org.junit.Test;
+
+public class ContratoServiceTest {
+
+    @Test
+    public void salvarTest() {
+        IContratoDao dao = new ContratoDaoMock();
+        IContratoService service = new ContratoService(dao);
+        String retorno = service.salvar();
+        Assert.assertEquals("Sucesso", retorno);
+    }
+
+    @Test(expected = UnsupportedOperationException.class)
+    public void esperadoErroNoSalvarComBancoDeDadosTest() {
+        IContratoDao dao = new ContratoDao();
+        IContratoService service = new ContratoService(dao);
+        service.salvar();
+    }
+}
