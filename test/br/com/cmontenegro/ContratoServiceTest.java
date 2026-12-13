@@ -54,4 +54,19 @@ public class ContratoServiceTest {
         IContratoService service = new ContratoService(dao);
         service.atualizar();
     }
+
+    @Test
+    public void buscarTest() {
+        IContratoDao dao = new ContratoDaoMock();
+        IContratoService service = new ContratoService(dao);
+        String retorno = service.buscar();
+        Assert.assertEquals("Contrato 1", retorno);
+    }
+
+    @Test(expected = UnsupportedOperationException.class)
+    public void esperadoErroNoBuscarComBancoDeDadosTest() {
+        IContratoDao dao = new ContratoDao();
+        IContratoService service = new ContratoService(dao);
+        service.buscar();
+    }
 }

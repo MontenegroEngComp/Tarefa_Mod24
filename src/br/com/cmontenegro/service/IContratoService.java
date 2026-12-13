@@ -7,4 +7,6 @@ public interface IContratoService {
     String excluir();
 
     String atualizar();
+
+    String buscar();
 }

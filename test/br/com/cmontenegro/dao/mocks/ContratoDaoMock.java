@@ -16,4 +16,9 @@ public class ContratoDaoMock implements IContratoDao {
     @Override
     public void atualizar() {
     }
+
+    @Override
+    public String buscar() {
+        return "Contrato 1";
+    }
 }

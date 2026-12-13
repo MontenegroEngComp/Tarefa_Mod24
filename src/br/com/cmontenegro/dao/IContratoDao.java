@@ -7,4 +7,6 @@ public interface IContratoDao {
     void excluir();
 
     void atualizar();
+
+    String buscar();
 }

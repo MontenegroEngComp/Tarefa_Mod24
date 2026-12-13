@@ -27,4 +27,9 @@ public class ContratoService implements IContratoService {
         contratoDao.atualizar();
         return "Sucesso";
     }
+
+    @Override
+    public String buscar() {
+        return contratoDao.buscar();
+    }
 }
