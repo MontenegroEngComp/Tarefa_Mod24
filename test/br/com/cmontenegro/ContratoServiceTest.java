@@ -72,4 +72,9 @@ public class ContratoServiceTest {
         IContratoService serviceComBanco = new ContratoService(new ContratoDao());
         serviceComBanco.buscar();
     }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void esperadoErroAoCriarServicoSemDaoTest() {
+        new ContratoService(null);
+    }
 }
