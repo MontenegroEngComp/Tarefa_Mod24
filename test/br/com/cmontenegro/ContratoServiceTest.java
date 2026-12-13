@@ -24,4 +24,19 @@ public class ContratoServiceTest {
         IContratoService service = new ContratoService(dao);
         service.salvar();
     }
+
+    @Test
+    public void excluirTest() {
+        IContratoDao dao = new ContratoDaoMock();
+        IContratoService service = new ContratoService(dao);
+        String retorno = service.excluir();
+        Assert.assertEquals("Sucesso", retorno);
+    }
+
+    @Test(expected = UnsupportedOperationException.class)
+    public void esperadoErroNoExcluirComBancoDeDadosTest() {
+        IContratoDao dao = new ContratoDao();
+        IContratoService service = new ContratoService(dao);
+        service.excluir();
+    }
 }
